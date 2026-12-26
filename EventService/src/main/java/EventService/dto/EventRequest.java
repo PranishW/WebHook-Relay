@@ -1,4 +1,4 @@
-package DeliveryService.dto;
+package EventService.dto;
 
 import jakarta.validation.constraints.*;
 import java.util.Map;

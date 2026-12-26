@@ -1,7 +1,7 @@
-package DeliveryService.repository;
+package EventService.repository;
 
-import DeliveryService.entity.DeliveryStatus;
-import DeliveryService.entity.Event;
+import enums.DeliveryStatus;
+import EventService.entity.Event;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.*;

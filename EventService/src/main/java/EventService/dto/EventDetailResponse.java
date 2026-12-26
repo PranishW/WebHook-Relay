@@ -1,8 +1,9 @@
-package DeliveryService.dto;
+package EventService.dto;
 
-import DeliveryService.entity.Event;
 import java.time.Instant;
 import java.util.Map;
+
+import EventService.entity.Event;
 
 public record EventDetailResponse(String id, String eventType, Map<String, Object> data,
                                   Instant createdAt) {

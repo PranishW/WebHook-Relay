@@ -1,7 +1,8 @@
-package DeliveryService.dto;
+package EventService.dto;
 
-import DeliveryService.entity.Event;
 import java.time.Instant;
+
+import EventService.entity.Event;
 
 public record EventSummaryResponse(String id, String eventType, Instant createdAt) {
 

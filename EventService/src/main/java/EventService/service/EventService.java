@@ -1,8 +1,8 @@
-package DeliveryService.service;
+package EventService.service;
 
-import DeliveryService.dto.*;
-import DeliveryService.entity.*;
-import DeliveryService.repository.*;
+import EventService.dto.*;
+import EventService.entity.*;
+import EventService.repository.*;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;

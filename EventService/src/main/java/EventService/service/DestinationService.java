@@ -1,10 +1,10 @@
-package DeliveryService.service;
+package EventService.service;
 
-import DeliveryService.entity.Destination;
-import DeliveryService.repository.DestinationRepository;
-import DeliveryService.dto.DestinationRequest;
-import DeliveryService.dto.DestinationResponse;
-import DeliveryService.dto.DestinationUpdateRequest;
+import EventService.entity.Destination;
+import EventService.repository.DestinationRepository;
+import EventService.dto.DestinationRequest;
+import EventService.dto.DestinationResponse;
+import EventService.dto.DestinationUpdateRequest;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;

@@ -2,8 +2,9 @@ package DeliveryService.service;
 
 import DeliveryService.dto.DeliveryResponse;
 import DeliveryService.dto.DeliveryStatsResponse;
-import DeliveryService.entity.DeliveryStatus;
 import DeliveryService.repository.DeliveryRepository;
+import enums.DeliveryStatus;
+
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

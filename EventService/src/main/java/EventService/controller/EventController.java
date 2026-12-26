@@ -1,8 +1,8 @@
-package DeliveryService.controller;
+package EventService.controller;
 
-import DeliveryService.dto.*;
-import DeliveryService.entity.DeliveryStatus;
-import DeliveryService.service.EventService;
+import EventService.dto.*;
+import enums.DeliveryStatus;
+import EventService.service.EventService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

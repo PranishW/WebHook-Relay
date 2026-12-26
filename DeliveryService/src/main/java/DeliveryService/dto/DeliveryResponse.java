@@ -1,7 +1,8 @@
 package DeliveryService.dto;
 
 import DeliveryService.entity.Delivery;
-import DeliveryService.entity.DeliveryStatus;
+import enums.DeliveryStatus;
+
 import java.time.Instant;
 
 public record DeliveryResponse(Long id, String eventId, String eventType, String url,

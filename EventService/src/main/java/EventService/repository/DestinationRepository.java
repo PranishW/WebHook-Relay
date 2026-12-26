@@ -1,6 +1,6 @@
-package DeliveryService.repository;
+package EventService.repository;
 
-import DeliveryService.entity.Destination;
+import EventService.entity.Destination;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

@@ -1,8 +1,8 @@
-package DeliveryService.dto;
-
-import DeliveryService.entity.Destination;
+package EventService.dto;
 
 import java.time.Instant;
+
+import EventService.entity.Destination;
 
 public record DestinationResponse(Long id, String url, String eventType,
                                   boolean active, Instant createdAt) {

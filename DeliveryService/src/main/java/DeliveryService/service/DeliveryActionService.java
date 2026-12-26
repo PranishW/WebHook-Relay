@@ -3,9 +3,10 @@ package DeliveryService.service;
 import DeliveryService.dto.AttemptResponse;
 import DeliveryService.dto.DeliveryResponse;
 import DeliveryService.entity.Delivery;
-import DeliveryService.entity.DeliveryStatus;
 import DeliveryService.repository.DeliveryAttemptRepository;
 import DeliveryService.repository.DeliveryRepository;
+import enums.DeliveryStatus;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

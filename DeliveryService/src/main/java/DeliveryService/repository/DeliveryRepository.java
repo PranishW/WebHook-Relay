@@ -1,7 +1,8 @@
 package DeliveryService.repository;
 
 import DeliveryService.entity.Delivery;
-import DeliveryService.entity.DeliveryStatus;
+import enums.DeliveryStatus;
+
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;

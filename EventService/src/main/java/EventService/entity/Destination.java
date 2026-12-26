@@ -1,4 +1,4 @@
-package DeliveryService.entity;
+package EventService.entity;
 
 import jakarta.persistence.*;
 import java.time.Instant;

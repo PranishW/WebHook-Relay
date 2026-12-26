@@ -1,9 +1,9 @@
-package DeliveryService.controller;
+package EventService.controller;
 
-import DeliveryService.service.DestinationService;
-import DeliveryService.dto.DestinationRequest;
-import DeliveryService.dto.DestinationResponse;
-import DeliveryService.dto.DestinationUpdateRequest;
+import EventService.service.DestinationService;
+import EventService.dto.DestinationRequest;
+import EventService.dto.DestinationResponse;
+import EventService.dto.DestinationUpdateRequest;
 
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;

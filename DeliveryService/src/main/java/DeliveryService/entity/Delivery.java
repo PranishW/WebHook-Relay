@@ -3,6 +3,9 @@ package DeliveryService.entity;
 import jakarta.persistence.*;
 import java.time.Instant;
 
+import EventService.entity.Destination;
+import enums.DeliveryStatus;
+
 @Entity
 @Table(name = "deliveries")
 public class Delivery {

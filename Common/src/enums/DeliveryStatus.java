@@ -1,4 +1,4 @@
-package DeliveryService.entity;
+package enums;
 
 public enum DeliveryStatus {
     PENDING, RETRYING, DELIVERED, FAILED
