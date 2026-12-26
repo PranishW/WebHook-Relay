@@ -7,11 +7,14 @@ import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface DeliveryRepository extends JpaRepository<Delivery, Long> {
 
     @EntityGraph(attributePaths = "destination")
     List<Delivery> findByDestinationOwnerIdOrderByCreatedAtDesc(String ownerId, Pageable pageable);
+
+    Optional<Delivery> findByIdAndDestinationOwnerId(Long id, String ownerId);
 
     long countByDestinationOwnerIdAndStatus(String ownerId, DeliveryStatus status);
 

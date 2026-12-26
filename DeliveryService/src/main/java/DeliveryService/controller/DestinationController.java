@@ -1,18 +1,17 @@
 package DeliveryService.controller;
 
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
+import DeliveryService.service.DestinationService;
 import DeliveryService.dto.DestinationRequest;
 import DeliveryService.dto.DestinationResponse;
 import DeliveryService.dto.DestinationUpdateRequest;
-import DeliveryService.service.DestinationService;
+
 import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 import java.security.Principal;
 import java.util.List;
-
 
 @RestController
 @RequestMapping("/api/destinations")
