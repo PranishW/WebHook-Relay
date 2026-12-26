@@ -38,18 +38,18 @@ public class DeliveryActionService {
     public DeliveryResponse replay(String ownerId, Long id) {
         Delivery delivery = find(ownerId, id);
         if (delivery.getStatus() != DeliveryStatus.FAILED) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT,
-                    "Only failed deliveries can be replayed");
-        }
-        if (!delivery.getDestination().isActive()) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Destination is disabled");
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Only failed deliveries can be replayed"
+            );
         }
         delivery.replay();
         return DeliveryResponse.from(delivery);
+
     }
 
     private Delivery find(String ownerId, Long id) {
-        return deliveries.findByIdAndDestinationOwnerId(id, ownerId)
+        return deliveries.findByIdAndOwnerId(id, ownerId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Delivery not found"));
     }

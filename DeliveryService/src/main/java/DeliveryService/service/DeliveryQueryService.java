@@ -24,7 +24,7 @@ public class DeliveryQueryService {
     public List<DeliveryResponse> recent(String ownerId, int limit) {
         int size = Math.max(1, Math.min(limit, 100));
         return repository
-                .findByDestinationOwnerIdOrderByCreatedAtDesc(ownerId, PageRequest.of(0, size))
+                .findByOwnerIdOrderByCreatedAtDesc(ownerId, PageRequest.of(0, size))
                 .stream()
                 .map(DeliveryResponse::from)
                 .toList();
@@ -39,6 +39,6 @@ public class DeliveryQueryService {
     }
 
     private long count(String ownerId, DeliveryStatus status) {
-        return repository.countByDestinationOwnerIdAndStatus(ownerId, status);
+        return repository.countByOwnerIdAndStatus(ownerId, status);
     }
 }

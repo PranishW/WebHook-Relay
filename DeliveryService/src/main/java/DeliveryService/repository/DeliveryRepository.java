@@ -12,13 +12,12 @@ import java.util.Optional;
 
 public interface DeliveryRepository extends JpaRepository<Delivery, Long> {
 
-    @EntityGraph(attributePaths = "destination")
-    List<Delivery> findByDestinationOwnerIdOrderByCreatedAtDesc(String ownerId, Pageable pageable);
+    List<Delivery> findByOwnerIdOrderByCreatedAtDesc(String ownerId, Pageable pageable);
 
-    Optional<Delivery> findByIdAndDestinationOwnerId(Long id, String ownerId);
+    Optional<Delivery> findByIdAndOwnerId(Long id, String ownerId);
 
-    long countByDestinationOwnerIdAndStatus(String ownerId, DeliveryStatus status);
+    long countByOwnerIdAndStatus(String ownerId, DeliveryStatus status);
 
-    @Query("select count(distinct d.eventId) from Delivery d where d.destination.ownerId = :ownerId")
+    @Query("select count(distinct d.eventId) from Delivery d where d.ownerId = :ownerId")
     long countEvents(@Param("ownerId") String ownerId);
 }

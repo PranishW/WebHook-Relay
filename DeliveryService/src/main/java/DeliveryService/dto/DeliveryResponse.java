@@ -11,7 +11,7 @@ public record DeliveryResponse(Long id, String eventId, String eventType, String
 
     public static DeliveryResponse from(Delivery d) {
         return new DeliveryResponse(d.getId(), d.getEventId(), d.getEventType(),
-                d.getDestination().getUrl(), d.getStatus(), d.getAttemptCount(),
+                d.getUrl(), d.getStatus(), d.getAttemptCount(),
                 d.getNextAttemptAt(), d.getCreatedAt());
     }
 }
