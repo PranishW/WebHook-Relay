@@ -3,6 +3,7 @@ package EventService.controller;
 import EventService.dto.*;
 import enums.DeliveryStatus;
 import EventService.service.EventService;
+import dto.PageResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

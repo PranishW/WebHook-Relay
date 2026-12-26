@@ -1,4 +1,4 @@
-package DeliveryService.dto;
+package dto;
 
 import java.util.List;
 
