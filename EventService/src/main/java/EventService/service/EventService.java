@@ -4,7 +4,6 @@ import EventService.dto.*;
 import EventService.entity.*;
 import EventService.repository.*;
 import dto.PageResponse;
-import enums.DeliveryStatus;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -20,13 +19,9 @@ public class EventService {
 
     private final EventRepository events;
     private final DestinationRepository destinations;
-    private final DeliveryRepository deliveries;
-
-    public EventService(EventRepository events, DestinationRepository destinations,
-                        DeliveryRepository deliveries) {
+    public EventService(EventRepository events, DestinationRepository destinations) {
         this.events = events;
         this.destinations = destinations;
-        this.deliveries = deliveries;
     }
 
     @Transactional
@@ -39,17 +34,13 @@ public class EventService {
         }
         Event event = events.save(
                 new Event(ownerId, request.eventType(), request.data(), key));
-        destinations.findByOwnerIdAndEventTypeAndActiveTrue(ownerId, request.eventType())
-                .forEach(d -> deliveries.save(
-                        new Delivery(event.getId(), event.getEventType(), d)));
         return EventSummaryResponse.from(event);
     }
 
     @Transactional(readOnly = true)
-    public PageResponse<EventSummaryResponse> search(String ownerId, String eventType,
-            DeliveryStatus status, Instant from, Instant to, int page, int size) {
+    public PageResponse<EventSummaryResponse> search(String ownerId, String eventType,Instant from, Instant to, int page, int size) {
         var pageable = PageRequest.of(Math.max(page, 0), Math.max(1, Math.min(size, 100)));
-        Page<Event> result = events.search(ownerId, eventType, status, from, to, pageable);
+        Page<Event> result = events.search(ownerId, eventType, from, to, pageable);
         return new PageResponse<>(
                 result.getContent().stream().map(EventSummaryResponse::from).toList(),
                 result.getNumber(), result.getSize(), result.getTotalElements());

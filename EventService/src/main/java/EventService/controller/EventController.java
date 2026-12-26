@@ -1,7 +1,6 @@
 package EventService.controller;
 
 import EventService.dto.*;
-import enums.DeliveryStatus;
 import EventService.service.EventService;
 import dto.PageResponse;
 import jakarta.validation.Valid;
@@ -33,13 +32,12 @@ public class EventController {
     @GetMapping
     public PageResponse<EventSummaryResponse> search(
             @RequestParam(name = "eventType", required = false) String eventType,
-            @RequestParam(name = "status", required = false) DeliveryStatus status,
             @RequestParam(name = "from", required = false) Instant from,
             @RequestParam(name = "to", required = false) Instant to,
             @RequestParam(name = "page", defaultValue = "0") int page,
             @RequestParam(name = "size", defaultValue = "20") int size,
             Principal principal) {
-        return service.search(principal.getName(), eventType, status, from, to, page, size);
+        return service.search(principal.getName(), eventType, from, to, page, size);
     }
 
     @GetMapping("/{id}")
